@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YDS Zamanlar (Tenses) 50 Soruluk Özgün Test</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #eff6ff;
+    --border: #cbd5e1;
+    --bg: #f1f5f9;
+    --text: #1e293b;
+    --correct-bg: #dcfce7;
+    --correct-border: #16a34a;
+    --correct-text: #14532d;
+    --wrong-bg: #fee2e2;
+    --wrong-border: #dc2626;
+    --wrong-text: #7f1d1d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0 16px 60px 16px;
+    line-height: 1.6;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #ffffff;
+    border-bottom: 2px solid var(--primary);
+    padding: 12px 20px;
+    margin: 0 -16px 24px -16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .title-area h1 {
+    font-size: 1.15rem;
+    margin: 0;
+    color: var(--primary);
+  }
+  .title-area span {
+    font-size: 0.8rem;
+    color: #64748b;
+  }
+  .score-board {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .badge-total { background: #e2e8f0; color: #334155; }
+  .badge-correct { background: var(--correct-bg); color: var(--correct-text); }
+  .badge-wrong { background: var(--wrong-bg); color: var(--wrong-text); }
+  .reset-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  .reset-btn:hover { background: #1d4ed8; }
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .q-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    border: 1px solid #e2e8f0;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .q-num {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.95rem;
+  }
+  .q-domain {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .q-text {
+    font-size: 1.03rem;
+    margin-bottom: 12px;
+    color: #0f172a;
+  }
+  .q-text u, .opt-btn u {
+    text-decoration-color: #2563eb;
+    text-decoration-thickness: 1.8px;
+    text-underline-offset: 3px;
+  }
+  .glossary {
+    font-size: 0.78rem;
+    color: #475569;
+    background: #f8fafc;
+    border-left: 3px solid #64748b;
+    padding: 7px 12px;
+    margin-bottom: 16px;
+    border-radius: 0 6px 6px 0;
+    line-height: 1.45;
+  }
+  .glossary strong { color: #334155; }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text);
+    transition: all 0.15s ease;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #64748b;
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+  .explanation {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: var(--primary-light);
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: #1e3a8a;
+  }
+  .hint-box {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 3px 9px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .exp-body { color: #1e293b; margin-top: 4px; }
+  @media (max-width: 600px) {
+    .q-card { padding: 16px; }
+    .score-board { font-size: 0.82rem; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="title-area">
+      <h1>YDS Zamanlar (Tenses) Deneme Testi</h1>
+      <span>Future Hariç Tüm Zamanlar • 50 Özgün Akademik Soru</span>
+    </div>
+    <div class="score-board">
+      <span class="badge badge-total">Çözülen: <span id="solved-count">0</span>/50</span>
+      <span class="badge badge-correct">Doğru: <span id="correct-count">0</span></span>
+      <span class="badge badge-wrong">Yanlış: <span id="wrong-count">0</span></span>
+      <button class="reset-btn" onclick="resetQuiz()">Sıfırla</button>
+    </div>
+  </div>
+</header>
+
+<main id="quiz-container"></main>
+
+<script>
+const questions = [
+  {
+    id: 1,
+    domain: "Tıp / Farmakoloji",
+    text: "By the time the regulatory committee ---- the phase-three clinical trial data last month, independent researchers ---- several severe adverse reactions among elderly patients.",
+    glossary: "<u>regulatory</u>: düzenleyici, denetleyici | <u>adverse</u>: olumsuz, ters, yan (etki)",
+    options: [
+      "A) had reviewed / documented",
+      "B) reviewed / had documented",
+      "C) has reviewed / were documenting",
+      "D) was reviewing / have documented",
+      "E) reviews / had been documenting"
+    ],
+    answer: "B",
+    hint: "'By the time + Simple Past' kalıbı, geçmişte bir eylem gerçekleştiğinde başka bir eylemin çoktan tamamlanmış olduğunu bildirir.",
+    explanation: "Cümledeki <strong>'last month'</strong> ifadesi ana zaman diliminin geçmişte (Past) olduğunu kesinleştirir. <strong>'By the time'</strong> bağlacının bulunduğu yan cümlede Simple Past (<em>reviewed</em>), temel cümlede ise o andan daha önce gerçekleşmiş eylemi anlatmak için Past Perfect (<em>had documented</em>) kullanılır."
+  },
+  {
+    id: 2,
+    domain: "Astrofizik",
+    text: "Ever since the James Webb Space Telescope ---- its first high-resolution infrared images in 2022, astrophysicists ---- their models regarding early galaxy formation.",
+    glossary: "<u>resolution</u>: çözünürlük | <u>astrophysicist</u>: astrofizikçi | <u>regarding</u>: ile ilgili, hususunda",
+    options: [
+      "A) has transmitted / revised",
+      "B) transmitted / had revised",
+      "C) had transmitted / are revising",
+      "D) transmitted / have been revising",
+      "E) was transmitting / revise"
+    ],
+    answer: "D",
+    hint: "'Ever since' bağlacından sonra belirli bir geçmiş tarih varsa Simple Past, ana cümlede ise günümüze uzanan süreç için Present Perfect / Present Perfect Continuous kullanılır.",
+    explanation: "<strong>'Ever since ... in 2022'</strong> ifadesi geçmişte noktasal bir başlangıç belirttiği için yan cümlede Simple Past (<em>transmitted</em>) gerektirir. Bilim insanlarının 2022'den beri hâlâ modellerini revize etmeye devam ettiklerini vurgulamak için ana cümlede <strong>Present Perfect Continuous</strong> (<em>have been revising</em>) doğru seçenektir."
+  },
+  {
+    id: 3,
+    domain: "Arkeoloji",
+    text: "Excavation teams in southeastern Anatolia ---- subterranean ritual chambers for nearly twelve years before they finally ---- a carved pillar depicting prehistoric fauna.",
+    glossary: "<u>excavation</u>: kazı | <u>subterranean</u>: yer altı | <u>depict</u>: tasvir etmek, betimlemek",
+    options: [
+      "A) have been unearthing / uncovered",
+      "B) were unearthing / had uncovered",
+      "C) had been unearthing / uncovered",
+      "D) unearthed / were uncovering",
+      "E) had unearthed / have uncovered"
+    ],
+    answer: "C",
+    hint: "Geçmişteki bir keşiften ('before they finally...') önce on iki yıl boyunca devam etmiş bir süreci anlatıyoruz.",
+    explanation: "<strong>'Before'</strong> bağlacıyla geçmişteki bir tamamlanma anına (<em>uncovered</em> - Simple Past) atıf yapılmaktadır. Bu noktadan önce <strong>'for nearly twelve years'</strong> boyunca süregelmiş eylemi ifade etmek için <strong>Past Perfect Continuous</strong> (<em>had been unearthing</em>) kullanımı zorunludur."
+  },
+  {
+    id: 4,
+    domain: "Ekoloji / İklim Bilimi",
+    text: "Permafrost layers across the Arctic tundra ---- carbon for millennia, yet rising global temperatures ---- this frozen reservoir into an active source of methane emissions today.",
+    glossary: "<u>millennia</u>: bin yıllar | <u>reservoir</u>: depo, hazne | <u>emission</u>: salınım",
+    options: [
+      "A) trapped / are transforming",
+      "B) had trapped / transformed",
+      "C) trap / were transforming",
+      "D) have trapped / transform",
+      "E) were trapping / had transformed"
+    ],
+    answer: "A",
+    hint: "İlk kısımda geçmişte bin yıllar süren bir durum, ikinci kısımda ise 'yet ... today' zıtlığı ile şu an gerçekleşen değişim vurgulanmaktadır.",
+    explanation: "İlk cümlede permafrost tabakalarının geçmişte binlerce yıl boyunca karbonu hapsettiği (<em>trapped</em> - Simple Past) belirtilirken, <strong>'yet ... today'</strong> ifadesi günümüzde yaşanmakta olan aktif dönüşüm sürecine dikkat çekerek <strong>Present Continuous</strong> (<em>are transforming</em>) kullanımını gerektirir."
+  },
+  {
+    id: 5,
+    domain: "Psikoloji",
+    text: "Hardly ---- the participants ---- the cognitive fatigue questionnaire when their reaction times on the visual tracking task began to deteriorate noticeably.",
+    glossary: "<u>cognitive</u>: bilişsel | <u>fatigue</u>: yorgunluk | <u>deteriorate</u>: kötüleşmek, bozulmak",
+    options: [
+      "A) did / complete",
+      "B) have / completed",
+      "C) were / completing",
+      "D) had / completed",
+      "E) do / complete"
+    ],
+    answer: "D",
+    hint: "'Hardly ... when' kalıbı cümle başında devrik (inverted) yapı ve Past Perfect gerektirir.",
+    explanation: "Cümle başına gelen olumsuz zarf <strong>'Hardly'</strong> (tam ... yapmıştı ki), geçmişte ardı ardına gerçekleşen iki eylemden ilkini Past Perfect devrik yapısıyla (<em>Hardly had the participants completed...</em>) alır; ikinci eylem ise 'when' bağlacından sonra Simple Past (<em>began</em>) olarak gelir."
+  },
+  {
+    id: 6,
+    domain: "Ekonomi",
+    text: "Whenever central banks ---- benchmark interest rates aggressively to curb runaway inflation, domestic investment in capital-intensive sectors inevitably ----.",
+    glossary: "<u>curb</u>: dizginlemek, sınırlamak | <u>inevitably</u>: kaçınılmaz olarak | <u>contract</u>: daralmak, küçülmek",
+    options: [
+      "A) raised / has contracted",
+      "B) raise / contracts",
+      "C) have raised / contracted",
+      "D) were raising / contracts",
+      "E) had raised / would contract"
+    ],
+    answer: "B",
+    hint: "'Whenever' (ne zaman ... olsa) genel bir ekonomik kuralı ve her zaman geçerli bir sebep-sonuç ilişkisini ifade eder.",
+    explanation: "Ekonomide genel geçer bir olguyu ve tekrarlanan bir kuralı anlatan <strong>'Whenever'</strong> bağlacı, her iki tarafta da <strong>Simple Present Tense</strong> (<em>raise / contracts</em>) uyumu ister."
+  },
+  {
+    id: 7,
+    domain: "Tarih / Diplomasi",
+    text: "While Ottoman envoys ---- trade concessions in Venice during the spring of 1540, naval commanders in the Mediterranean ---- supplies for a major expedition.",
+    glossary: "<u>envoy</u>: elçi, temsilci | <u>concession</u>: imtiyaz, taviz | <u>expedition</u>: sefer, keşif gezisi",
+    options: [
+      "A) negotiated / have stockpiled",
+      "B) had negotiated / stockpiled",
+      "C) were negotiating / were stockpiling",
+      "D) negotiate / are stockpiling",
+      "E) have negotiated / were stockpiling"
+    ],
+    answer: "C",
+    hint: "'While' bağlacı 1540 baharında aynı anda devam etmekte olan iki paralel geçmiş eylemi birbirine bağlıyor.",
+    explanation: "<strong>'During the spring of 1540'</strong> belirli bir geçmiş zaman dilimidir. <strong>'While'</strong> bağlacı, bu dönemde eş zamanlı olarak sürmekte olan iki eylemi (müzakere etmek ve erzak depolamak) birleştirdiği için her iki boşlukta da <strong>Past Continuous</strong> (<em>were negotiating / were stockpiling</em>) kullanılır."
+  },
+  {
+    id: 8,
+    domain: "Moleküler Biyoloji",
+    text: "Until CRISPR-Cas9 gene-editing technology ---- into mainstream laboratories in the early 2010s, modifying specific DNA sequences ---- a laborious and prohibitively expensive endeavor.",
+    glossary: "<u>mainstream</u>: ana akım, yaygın | <u>laborious</u>: zahmetli, meşakkatli | <u>endeavor</u>: çaba, girişim",
+    options: [
+      "A) was introduced / had remained",
+      "B) has been introduced / remained",
+      "C) had been introduced / remains",
+      "D) introduced / was remaining",
+      "E) is introduced / has remained"
+    ],
+    answer: "A",
+    hint: "'Until' 2010'ların başındaki geçmiş bir dönüm noktasını, diğer taraf ise o ana kadar sürmüş olan durumu ifade eder.",
+    explanation: "2010'ların başında teknolojinin laboratuvarlara girmesi geçmişte tamamlanmış edilgen bir eylemdir (<em>was introduced</em>). O tarihe kadar DNA dizilimini değiştirmenin zahmetli bir iş olarak kalmış olması ise geçmişin geçmişini anlattığından <strong>Past Perfect</strong> (<em>had remained</em>) gerektirir."
+  },
+  {
+    id: 9,
+    domain: "Sosyoloji",
+    text: "Over the last two decades, rapid urbanization in developing nations ---- traditional extended family structures, leaving many elderly citizens without immediate kinship support.",
+    glossary: "<u>urbanization</u>: kentleşme | <u>erode</u>: aşındırmak, zayıflatmak | <u>kinship</u>: akrabalık",
+    options: [
+      "A) eroded",
+      "B) had eroded",
+      "C) has eroded",
+      "D) was eroding",
+      "E) erodes"
+    ],
+    answer: "C",
+    hint: "'Over the last two decades' (son yirmi yılda) geçmişte başlayıp bugüne ulaşan süreci gösteren anahtar bir zaman zarfıdır.",
+    explanation: "<strong>'Over the last two decades'</strong> ifadesi konuşma anını da içine alan son yirmi yıllık dilimi kapsadığı için <strong>Present Perfect Tense</strong> (<em>has eroded</em>) kullanımı tek doğru seçenektir."
+  },
+  {
+    id: 10,
+    domain: "Mühendislik / Malzeme Bilimi",
+    text: "Once the composite alloy ---- extreme thermal stress in the testing chamber, engineers ---- microscopic fractures along its weld joints.",
+    glossary: "<u>alloy</u>: alaşım | <u>chamber</u>: oda, hazne | <u>fracture</u>: çatlak, kırık",
+    options: [
+      "A) underwent / detected",
+      "B) had undergone / have detected",
+      "C) undergoes / detected",
+      "D) was undergoing / detect",
+      "E) has undergone / had detected"
+    ],
+    answer: "A",
+    hint: "'Once' (...-dıktan sonra) geçmişte birbirini hemen takip eden iki test aşamasını anlatmaktadır.",
+    explanation: "Geçmişteki bir deney sürecinde birbirini izleyen iki olay anlatılırken (alaşım termal strese maruz kaldıktan sonra mühendisler çatlakları tespit etti), her iki tarafta da <strong>Simple Past Tense</strong> (<em>underwent / detected</em>) uyumu tercih edilir. Diğer şıklarda zaman uyumu (Past-Present veya Present-Past karışımı) bozulmaktadır."
+  },
+  {
+    id: 11,
+    domain: "Dilbilim",
+    text: "Although linguists ---- endangered indigenous languages in the Amazon basin for decades, dozens of dialects ---- before any comprehensive grammatical record could be compiled.",
+    glossary: "<u>indigenous</u>: yerli | <u>comprehensive</u>: kapsamlı | <u>compile</u>: derlemek, toplamak",
+    options: [
+      "A) have documented / vanished",
+      "B) documented / had vanished",
+      "C) were documenting / have vanished",
+      "D) are documenting / vanished",
+      "E) had documented / vanish"
+    ],
+    answer: "B",
+    hint: "İkinci cümledeki 'could be compiled' ifadesi olayın geçmişte yaşandığını kanıtlar; dilbilimciler belgeleme yaparken bazı lehçeler çoktan yok olmuştu.",
+    explanation: "İkinci kısımdaki <strong>'could be compiled'</strong> cümlenin geçmiş zaman düzleminde olduğunu gösterir. Dilbilimciler onlarca yıl boyunca dilleri belgelerken (<em>documented</em>), bazı lehçelerin kayıt altına alınamadan daha önce yok olduğunu belirtmek için <strong>Past Perfect</strong> (<em>had vanished</em>) kullanılır."
+  },
+  {
+    id: 12,
+    domain: "Hukuk / Uluslararası İlişkiler",
+    text: "Since the international maritime treaty ---- into force in 1994, signatory states ---- numerous disputes over exclusive economic zones through arbitration.",
+    glossary: "<u>maritime</u>: denizcilikle ilgili | <u>treaty</u>: antlaşma | <u>arbitration</u>: tahkim, hakemlik",
+    options: [
+      "A) has come / resolved",
+      "B) came / have resolved",
+      "C) had come / resolved",
+      "D) comes / have been resolving",
+      "E) was coming / had resolved"
+    ],
+    answer: "B",
+    hint: "'Since + noktasal geçmiş tarih (1994)' kuralını uygulayın.",
+    explanation: "<strong>'Since'</strong> bağlacından sonra 1994 gibi kesin bir geçmiş yıl verildiğinde yan cümle <strong>Simple Past</strong> (<em>came</em>), 1994'ten günümüze kadar yaşanan gelişmeleri aktaran ana cümle ise <strong>Present Perfect</strong> (<em>have resolved</em>) alır."
+  },
+  {
+    id: 13,
+    domain: "Nörobilim",
+    text: "At present, neuroscientists ---- how chronic sleep deprivation ---- the brain's ability to clear metabolic waste products during deep non-REM cycles.",
+    glossary: "<u>deprivation</u>: yoksunluk | <u>impair</u>: zayıflatmak, bozmak | <u>metabolic</u>: metabolik",
+    options: [
+      "A) investigated / impaired",
+      "B) have investigated / had impaired",
+      "C) are investigating / impairs",
+      "D) investigate / was impairing",
+      "E) were investigating / has impaired"
+    ],
+    answer: "C",
+    hint: "'At present' şu anda süren araştırmayı, ikinci kısım ise uyku yoksunluğunun genel bilimsel etkisini anlatır.",
+    explanation: "<strong>'At present'</strong> (şu anda) ifadesi devam etmekte olan bilimsel araştırmayı vurgulayarak <strong>Present Continuous</strong> (<em>are investigating</em>) gerektirir. İkinci kısımda ise kronik uyku yoksunluğunun beyin üzerindeki genel biyolojik etkisi bilimsel bir gerçek olarak <strong>Simple Present</strong> (<em>impairs</em>) ile verilir."
+  },
+  {
+    id: 14,
+    domain: "Tarım Bilimleri",
+    text: "As soil salinity levels in the delta ---- steadily over the past fifteen years, local farmers ---- salt-tolerant barley varieties to sustain their yields.",
+    glossary: "<u>salinity</u>: tuzluluk | <u>steadily</u>: istikrarlı bir şekilde | <u>sustain</u>: sürdürmek",
+    options: [
+      "A) rose / adopted",
+      "B) have risen / have adopted",
+      "C) had risen / adopt",
+      "D) were rising / had adopted",
+      "E) rise / were adopting"
+    ],
+    answer: "B",
+    hint: "'Over the past fifteen years' (son on beş yıldır) her iki eylemin de geçmişte başlayıp bugüne uzanan süreçte gerçekleştiğini gösterir.",
+    explanation: "Topraktaki tuzluluğun son on beş yıldır artması ve buna paralel olarak çiftçilerin tuza dayanıklı arpa türlerini benimsemesi günümüze kadar uzanan ortak bir süreçtir; dolayısıyla her iki kısımda da <strong>Present Perfect</strong> (<em>have risen / have adopted</em>) uyumludur."
+  },
+  {
+    id: 15,
+    domain: "Jeoloji",
+    text: "Scarcely ---- the seismographs ---- anomalous tremors beneath the volcanic caldera when local authorities issued an immediate evacuation order.",
+    glossary: "<u>anomalous</u>: anormal, olağandışı | <u>tremor</u>: sarsıntı | <u>evacuation</u>: tahliye",
+    options: [
+      "A) have / registered",
+      "B) did / register",
+      "C) were / registering",
+      "D) had / registered",
+      "E) do / register"
+    ],
+    answer: "D",
+    hint: "'Scarcely ... when' yapısı tıpkı 'Hardly ... when' gibi geçmişte arka arkaya olan iki olaydan ilkini devrik Past Perfect ile kurar.",
+    explanation: "<strong>'Scarcely ... when'</strong> kalıbında, yetkililerin tahliye emri vermesinden (<em>issued</em> - Simple Past) hemen önce sismografların sarsıntıları kaydetmiş olması gerekir. Devrik cümle yapısıyla birlikte <strong>Past Perfect</strong> (<em>had / registered</em>) doğru yanıttır."
+  },
+  {
+    id: 16,
+    domain: "Sanat Tarihi",
+    text: "During restoration work on the Renaissance fresco last summer, conservators discovered that an earlier painter ---- the original ultramarine pigment with a cheaper mineral.",
+    glossary: "<u>conservator</u>: restoratör, koruma uzmanı | <u>pigment</u>: boya maddesi | <u>conceal</u>: gizlemek, örtmek",
+    options: [
+      "A) has concealed",
+      "B) conceals",
+      "C) was concealing",
+      "D) had concealed",
+      "E) has been concealing"
+    ],
+    answer: "D",
+    hint: "Geçen yaz yapılan keşiften ('discovered') çok daha önce yaşamış bir ressamın yaptığı işlemden bahsediliyor.",
+    explanation: "Restoratörlerin keşfi <strong>'last summer'</strong> (Simple Past - <em>discovered</em>) gerçekleşmiştir. Daha önceki bir ressamın orijinal boyayı örtmesi ise bu keşiften daha eski bir geçmişe ait olduğu için <strong>Past Perfect</strong> (<em>had concealed</em>) kullanılır."
+  },
+  {
+    id: 17,
+    domain: "Oşinografi (Deniz Bilimi)",
+    text: "Deep-sea hydrothermal vents ---- nutrient-rich minerals into the ocean floor continuously, thereby ---- unique ecosystems that thrive without sunlight.",
+    glossary: "<u>hydrothermal</u>: hidrotermal | <u>thereby</u>: böylece | <u>thrive</u>: gelişmek, serpilmek",
+    options: [
+      "A) expelled / supporting",
+      "B) expel / supporting",
+      "C) have expelled / supported",
+      "D) were expelling / support",
+      "E) had expelled / supporting"
+    ],
+    answer: "B",
+    hint: "Okyanus tabanındaki hidrotermal bacaların doğası ve işlevi her zaman geçerli bilimsel bir olgudur.",
+    explanation: "Bilimsel ve coğrafi süreklilik arz eden olgular <strong>Simple Present Tense</strong> (<em>expel</em>) ile ifade edilir. İkinci boşlukta ise <em>'thereby + V-ing'</em> (böylece destekleyerek) participle yapısı gelerek cümleyi tamamlar."
+  },
+  {
+    id: 18,
+    domain: "Antropoloji",
+    text: "Before European explorers ---- in the Pacific islands in the 18th century, Polynesian navigators ---- vast oceanic distances using only stars and wave patterns.",
+    glossary: "<u>navigator</u>: denizci, kılavuz | <u>vast</u>: uçsuz bucaksız, engin | <u>traverse</u>: boydan boya geçmek",
+    options: [
+      "A) arrived / had traversed",
+      "B) had arrived / traversed",
+      "C) arrive / have traversed",
+      "D) were arriving / traverse",
+      "E) have arrived / had been traversing"
+    ],
+    answer: "A",
+    hint: "18. yüzyılda Avrupalıların adalara varmasından önce Polinezyalı denizciler bu yolculukları zaten gerçekleştirmişti.",
+    explanation: "<strong>'Before'</strong> bağlacıyla 18. yüzyıldaki geçmiş varış anı (<em>arrived</em> - Simple Past) referans alınmış, bu tarihten daha önceki dönemlerde Polinezyalıların okyanusları aşmış olması <strong>Past Perfect</strong> (<em>had traversed</em>) ile vurgulanmıştır."
+  },
+  {
+    id: 19,
+    domain: "Bilişim / Yapay Zeka",
+    text: "So far this year, cybersecurity firms ---- a sharp surge in sophisticated phishing attacks that ---- generative audio to impersonate corporate executives.",
+    glossary: "<u>surge</u>: ani artış, dalga | <u>sophisticated</u>: karmaşık, gelişmiş | <u>impersonate</u>: kimliğine bürünmek",
+    options: [
+      "A) recorded / used",
+      "B) had recorded / were using",
+      "C) have recorded / use",
+      "D) record / have used",
+      "E) were recording / used"
+    ],
+    answer: "C",
+    hint: "'So far this year' (bu yıl şimdiye kadar) Present Perfect ipucudur; 'that' ilgi zamirinden sonraki kısım bu saldırıların genel çalışma mekanizmasını tanımlar.",
+    explanation: "<strong>'So far this year'</strong> henüz bitmemiş bir zaman dilimini anlattığı için ilk boşlukta <strong>Present Perfect</strong> (<em>have recorded</em>) gerektirir. İkinci boşlukta ise saldırıların genel olarak yapay zeka ses teknolojisini kullandığı anlatıldığından <strong>Simple Present</strong> (<em>use</em>) doğrudur."
+  },
+  {
+    id: 20,
+    domain: "Felsefe / Bilim Tarihi",
+    text: "When Galileo ---- his observations of Jupiter's moons in 1610, the geocentric model of the universe ---- European astronomical thought for over fourteen centuries.",
+    glossary: "<u>geocentric</u>: yer merkezli | <u>dominate</u>: hakim olmak, hükmetmek",
+    options: [
+      "A) published / has dominated",
+      "B) had published / dominated",
+      "C) was publishing / dominates",
+      "D) published / had dominated",
+      "E) has published / was dominating"
+    ],
+    answer: "D",
+    hint: "1610 yılına kadar on dört yüzyıl boyunca hakim olmuş bir düşünceden bahsediliyor.",
+    explanation: "Galileo'nun bulgularını 1610'da yayımlaması noktasal bir geçmiş olaydır (<em>published</em>). O tarihe kadar 1400 yılı aşkın süredir Avrupa düşüncesine hakim olan yer merkezli model ise geçmişin geçmişi olduğu için <strong>Past Perfect</strong> (<em>had dominated</em>) alır."
+  },
+  {
+    id: 21,
+    domain: "Epidemiyoloji",
+    text: "Health officials ---- the outbreak in the port city for three weeks when laboratory sequencing finally ---- that the pathogen was a novel viral strain.",
+    glossary: "<u>outbreak</u>: salgın | <u>pathogen</u>: hastalık yapıcı mikroorganizma | <u>novel</u>: yeni, özgün",
+    options: [
+      "A) have been tracking / confirmed",
+      "B) had been tracking / confirmed",
+      "C) were tracking / had confirmed",
+      "D) tracked / has confirmed",
+      "E) are tracking / confirmed"
+    ],
+    answer: "B",
+    hint: "Laboratuvar sonucunun kesinleştiği geçmiş ana ('when ... confirmed') kadar üç haftadır sürmekte olan bir takip süreci var.",
+    explanation: "<strong>'When'</strong> yan cümlesindeki geçmiş eylem (<em>confirmed</em> - Simple Past) gerçekleştiğinde, sağlık yetkilileri üç haftadır salgını takip etmekteydi. Geçmişteki bir noktaya kadar devam etmiş süreyi vurgulamak için <strong>Past Perfect Continuous</strong> (<em>had been tracking</em>) kullanılır."
+  },
+  {
+    id: 22,
+    domain: "Mimarlık / Şehircilik",
+    text: "In recent years, urban planners increasingly ---- green roofs and permeable pavements into city designs so that stormwater runoff ---- naturally.",
+    glossary: "<u>permeable</u>: geçirgen | <u>runoff</u>: yüzey akışı (yağmur suyu)",
+    options: [
+      "A) incorporated / drained",
+      "B) had incorporated / drains",
+      "C) have incorporated / drains",
+      "D) were incorporating / has drained",
+      "E) incorporate / was draining"
+    ],
+    answer: "C",
+    hint: "'In recent years' (son yıllarda) Present Perfect gerektirir; amaç bildiren 'so that' kısmında ise genel bir fiziksel işleyiş anlatılır.",
+    explanation: "<strong>'In recent years'</strong> ifadesi son yıllarda başlayan ve süren uygulamayı ifade ettiği için <strong>Present Perfect</strong> (<em>have incorporated</em>) gerektirir. <em>'So that'</em> bağlacından sonra yağmur suyunun doğal şekilde süzülmesi genel bir işlev olarak <strong>Simple Present</strong> (<em>drains</em>) ile verilir."
+  },
+  {
+    id: 23,
+    domain: "Edebiyat / Kültür Tarihi",
+    text: "As the Industrial Revolution ---- traditional agrarian lifestyles across nineteenth-century Britain, Romantic poets ---- solace in unspoiled rural landscapes.",
+    glossary: "<u>agrarian</u>: tarımsal | <u>solace</u>: teselli, avuntu | <u>unspoiled</u>: bozulmamış",
+    options: [
+      "A) reshaped / sought",
+      "B) has reshaped / seek",
+      "C) had reshaped / have sought",
+      "D) reshapes / were seeking",
+      "E) was reshaping / had sought"
+    ],
+    answer: "A",
+    hint: "19. yüzyıl İngiltere'sinde paralel olarak yaşanan iki tarihsel olgu anlatılmaktadır.",
+    explanation: "<strong>'Nineteenth-century Britain'</strong> tamamen geçmişte kalmış bir dönemdir. Sanayi Devrimi yaşam tarzlarını dönüştürürken Romantik şairlerin doğada teselli araması aynı tarihsel dönemde gerçekleştiği için her iki boşlukta da <strong>Simple Past</strong> (<em>reshaped / sought</em>) uyumu doğrudur."
+  },
+  {
+    id: 24,
+    domain: "Kriminoloji / Hukuk",
+    text: "The suspect ---- any involvement in the financial fraud during the initial interrogation, even though investigators ---- incriminating bank transfers days earlier.",
+    glossary: "<u>fraud</u>: dolandırıcılık | <u>interrogation</u>: sorgu | <u>incriminating</u>: suçlayıcı, delil niteliğinde",
+    options: [
+      "A) has denied / uncovered",
+      "B) denied / had uncovered",
+      "C) was denying / uncover",
+      "D) denies / had uncovered",
+      "E) had denied / were uncovering"
+    ],
+    answer: "B",
+    hint: "'Days earlier' (günler önce) ifadesi, sorgu anından daha önce gerçekleşmiş bir eyleme işaret eder.",
+    explanation: "Şüphelinin ilk sorguda suçlamaları reddetmesi geçmişte gerçekleşmiştir (<em>denied</em> - Simple Past). Müfettişlerin suçlayıcı banka transferlerini bundan <strong>'days earlier'</strong> (günler önce) ortaya çıkarmış olması ise geçmişin geçmişi olduğundan <strong>Past Perfect</strong> (<em>had uncovered</em>) gerektirir."
+  },
+  {
+    id: 25,
+    domain: "Botanik",
+    text: "Certain desert cacti ---- their stomata closed throughout the scorching day and only ---- them at night to minimize moisture loss.",
+    glossary: "<u>scorching</u>: yakıcı, kavurucu | <u>minimize</u>: en aza indirmek | <u>moisture</u>: nem",
+    options: [
+      "A) kept / opened",
+      "B) have kept / open",
+      "C) keep / open",
+      "D) are keeping / opened",
+      "E) had kept / were opening"
+    ],
+    answer: "C",
+    hint: "Çöl kaktüslerinin su kaybını önlemek için uyguladığı kalıcı biyolojik adaptasyondan bahsediliyor.",
+    explanation: "Bitkilerin fizyolojik özellikleri ve doğadaki kalıcı adaptasyonları her zaman geçerli bilimsel gerçekler olduğu için her iki boşlukta da <strong>Simple Present Tense</strong> (<em>keep / open</em>) kullanılır."
+  },
+  {
+    id: 26,
+    domain: "Enerji / Çevre",
+    text: "Since the government ---- substantial subsidies for offshore wind farms five years ago, renewable energy capacity ---- by more than forty percent.",
+    glossary: "<u>substantial</u>: önemli ölçüde, büyük | <u>subsidy</u>: sübvansiyon, devlet desteği | <u>offshore</u>: açık deniz",
+    options: [
+      "A) introduces / grew",
+      "B) had introduced / has grown",
+      "C) introduced / has grown",
+      "D) has introduced / grew",
+      "E) was introducing / grows"
+    ],
+    answer: "C",
+    hint: "'Since ... five years ago' yapısı 'Since + Simple Past, Present Perfect' kuralının klasik bir örneğidir.",
+    explanation: "<strong>'Five years ago'</strong> kesin bir geçmiş zaman noktası olduğu için <strong>'Since'</strong> yan cümlesi Simple Past (<em>introduced</em>) alır. Beş yıl öncesinden bugüne kadar kapasitenin %40'tan fazla artmış olması ise ana cümlede <strong>Present Perfect</strong> (<em>has grown</em>) gerektirir."
+  },
+  {
+    id: 27,
+    domain: "Psikolinguistik",
+    text: "Bilingual children often ---- between two languages effortlessly within a single conversation, a phenomenon that researchers ---- 'code-switching'.",
+    glossary: "<u>bilingual</u>: iki dilli | <u>effortlessly</u>: zahmetsizce | <u>phenomenon</u>: olgu, fenomen",
+    options: [
+      "A) alternate / term",
+      "B) alternated / have termed",
+      "C) are alternating / termed",
+      "D) have alternated / were terming",
+      "E) had alternated / term"
+    ],
+    answer: "A",
+    hint: "İki dilli çocukların genel konuşma alışkanlığı ve araştırmacıların bu olguya verdiği genel isim anlatılıyor.",
+    explanation: "Hem iki dilli çocukların diller arası geçiş yapması hem de dilbilimcilerin bunu 'kod değiştirme' olarak adlandırması genel bilimsel tanımlardır; bu nedenle her iki kısımda da <strong>Simple Present</strong> (<em>alternate / term</em>) kullanılır."
+  },
+  {
+    id: 28,
+    domain: "Havacılık Tarihi",
+    text: "Charles Lindbergh ---- nonstop across the Atlantic for nearly 33 hours before his monoplane finally ---- down at Le Bourget airfield near Paris in 1927.",
+    glossary: "<u>nonstop</u>: kesintisiz | <u>airfield</u>: havaalanı",
+    options: [
+      "A) has been flying / touched",
+      "B) flew / had touched",
+      "C) was flying / has touched",
+      "D) had been flying / touched",
+      "E) had flown / was touching"
+    ],
+    answer: "D",
+    hint: "1927'de Paris'e iniş yapmadan önce 33 saat boyunca kesintisiz devam etmiş bir uçuş süresi vurgulanıyor.",
+    explanation: "1927 yılında uçağın piste teker koyması geçmişte noktasal bir olaydır (<em>touched</em> - Simple Past). Bu iniş anından önce <strong>'for nearly 33 hours'</strong> boyunca sürmüş eylemi ifade etmek için <strong>Past Perfect Continuous</strong> (<em>had been flying</em>) kullanılır."
+  },
+  {
+    id: 29,
+    domain: "Siyaset Bilimi",
+    text: "While the parliament ---- the controversial constitutional amendment inside the chamber yesterday evening, thousands of demonstrators ---- outside the building.",
+    glossary: "<u>controversial</u>: tartışmalı | <u>amendment</u>: yasa değişikliği | <u>demonstrator</u>: gösterici",
+    options: [
+      "A) debated / had gathered",
+      "B) was debating / were gathering",
+      "C) has debated / gathered",
+      "D) had debated / were gathering",
+      "E) debates / are gathering"
+    ],
+    answer: "B",
+    hint: "'Yesterday evening' (dün akşam) belirli bir geçmiş anda aynı anda sürmekte olan iki eylemi ('While') işaret ediyor.",
+    explanation: "<strong>'Yesterday evening'</strong> ifadesi geçmişte belirli bir zaman dilimini gösterir. <strong>'While'</strong> bağlacı içeride tartışma sürerken dışarıda göstericilerin toplanmakta olduğunu eş zamanlı olarak anlattığı için her iki boşlukta da <strong>Past Continuous</strong> (<em>was debating / were gathering</em>) doğrudur."
+  },
+  {
+    id: 30,
+    domain: "Biyokimya",
+    text: "For the past six months, the research team ---- a synthetic enzyme that ---- down polyethylene plastics at room temperature.",
+    glossary: "<u>synthetic</u>: yapay, sentetik | <u>break down</u>: parçalamak, ayrıştırmak",
+    options: [
+      "A) developed / broke",
+      "B) had been developing / breaks",
+      "C) has been developing / breaks",
+      "D) was developing / has broken",
+      "E) develops / is breaking"
+    ],
+    answer: "C",
+    hint: "'For the past six months' (son altı aydır) devam eden bir çalışmayı, 'that' cümleciği ise bu enzimin işlevini tanımlar.",
+    explanation: "<strong>'For the past six months'</strong> geçmişte başlayıp hâlâ devam eden bir süreci gösterdiği için ilk boşlukta <strong>Present Perfect Continuous</strong> (<em>has been developing</em>) kullanılır. İkinci boşlukta ise geliştirilen enzimin genel özelliği tanımlandığından <strong>Simple Present</strong> (<em>breaks</em>) gereklidir."
+  },
+  {
+    id: 31,
+    domain: "İktisat Tarihi",
+    text: "By the time the stock market ---- in October 1929, speculative borrowing ---- asset prices to unsustainable levels across the United States.",
+    glossary: "<u>speculative</u>: spekülatif | <u>unsustainable</u>: sürdürülemez",
+    options: [
+      "A) had crashed / inflated",
+      "B) crashed / had inflated",
+      "C) crashes / has inflated",
+      "D) was crashing / inflated",
+      "E) has crashed / had inflated"
+    ],
+    answer: "B",
+    hint: "Ekim 1929'da borsa çöktüğünde, spekülatif borçlanma fiyatları çoktan şişirmişti.",
+    explanation: "<strong>'By the time'</strong> bağlacı Ekim 1929'daki çöküş anını (<em>crashed</em> - Simple Past) referans alır. Bu çöküşten daha önce gerçekleşip zemini hazırlayan fiyat şişmesi ise <strong>Past Perfect</strong> (<em>had inflated</em>) ile ifade edilir."
+  },
+  {
+    id: 32,
+    domain: "Veterinerlik / Zooloji",
+    text: "Migratory birds ---- Earth's magnetic field through specialized proteins in their retinas, which ---- them to navigate thousands of kilometers accurately.",
+    glossary: "<u>migratory</u>: göçmen | <u>accurately</u>: doğru bir şekilde, hatasız",
+    options: [
+      "A) sense / enables",
+      "B) sensed / has enabled",
+      "C) are sensing / enabled",
+      "D) have sensed / had enabled",
+      "E) were sensing / enables"
+    ],
+    answer: "A",
+    hint: "Göçmen kuşların yön bulma mekanizması doğanın değişmez bir biyolojik yasasıdır.",
+    explanation: "Doğadaki genel bilimsel olgular ve canlıların kalıcı biyolojik yetenekleri anlatılırken her iki kısımda da <strong>Simple Present Tense</strong> (<em>sense / enables</em>) kullanılır."
+  },
+  {
+    id: 33,
+    domain: "Sosyoloji / Demografi",
+    text: "Up until the mid-twentieth century, infectious diseases ---- the primary cause of mortality worldwide, whereas chronic conditions ---- the leading threat today.",
+    glossary: "<u>infectious</u>: bulaşıcı | <u>mortality</u>: ölüm oranı | <u>whereas</u>: oysa, -iken",
+    options: [
+      "A) have been / posed",
+      "B) were / pose",
+      "C) are / were posing",
+      "D) had been / had posed",
+      "E) were / have posed"
+    ],
+    answer: "B",
+    hint: "'Up until the mid-twentieth century' (20. yüzyıl ortalarına kadar) geçmişi, 'whereas ... today' ise günümüzü karşılaştırıyor.",
+    explanation: "20. yüzyılın ortalarına kadar sürmüş geçmiş durum için <strong>Simple Past</strong> (<em>were</em>), <strong>'whereas ... today'</strong> zıtlığıyla günümüzdeki mevcut duruma geçiş yapıldığı için ikinci kısımda <strong>Simple Present</strong> (<em>pose</em>) kullanılır."
+  },
+  {
+    id: 34,
+    domain: "Jeofizik",
+    text: "After the tectonic plates ---- abruptly along the fault line, a massive tsunami ---- across the Indian Ocean within hours.",
+    glossary: "<u>abruptly</u>: aniden, birdenbire | <u>fault line</u>: fay hattı | <u>propagate</u>: yayılmak",
+    options: [
+      "A) shift / propagated",
+      "B) have shifted / propagates",
+      "C) shifted / propagated",
+      "D) were shifting / has propagated",
+      "E) had shifted / propagates"
+    ],
+    answer: "C",
+    hint: "'After' bağlacıyla geçmişte birbirini hemen tetikleyen iki doğa olayı anlatılıyor.",
+    explanation: "Geçmişte yaşanmış bir deprem ve hemen ardından oluşan tsunami anlatılırken, zaman sırası <strong>'After'</strong> bağlacıyla zaten netleştirildiği için her iki boşlukta da <strong>Simple Past Tense</strong> (<em>shifted / propagated</em>) kullanımı doğal ve doğrudur."
+  },
+  {
+    id: 35,
+    domain: "Klinik Psikoloji",
+    text: "Patients who ---- cognitive-behavioral therapy over the past eight weeks ---- a significant reduction in panic attack frequency compared to the control group.",
+    glossary: "<u>reduction</u>: azalma | <u>frequency</u>: sıklık | <u>compared to</u>: ile kıyaslandığında",
+    options: [
+      "A) underwent / reported",
+      "B) have undergone / have reported",
+      "C) had undergone / report",
+      "D) were undergoing / reported",
+      "E) undergo / had reported"
+    ],
+    answer: "B",
+    hint: "'Over the past eight weeks' (son sekiz haftadır) tedavisini tamamlayan hastaların şu anki raporlamasını anlatıyor.",
+    explanation: "<strong>'Over the past eight weeks'</strong> geçmişte başlayıp bugüne ulaşan sekiz haftalık süreci ifade eder. Hem terapiyi almış olmaları hem de semptomlarda azalma bildirmeleri günümüze uzanan sonuçlar olduğu için <strong>Present Perfect</strong> (<em>have undergone / have reported</em>) uyumludur."
+  },
+  {
+    id: 36,
+    domain: "Bilgisayar Mühendisliği",
+    text: "Right now, cloud service providers ---- massive data centers with liquid-cooling systems because traditional air cooling ---- sufficient for modern AI processors.",
+    glossary: [
+      "<u>sufficient</u>: yeterli | <u>equip</u>: donatmak"
+    ][0],
+    options: [
+      "A) equipped / was not",
+      "B) have equipped / had not been",
+      "C) are equipping / is not",
+      "D) equip / has not been",
+      "E) were equipping / is not"
+    ],
+    answer: "C",
+    hint: "'Right now' şu anda yapılan dönüşümü, 'because' ise genel teknik yetersizliği açıklamaktadır.",
+    explanation: "<strong>'Right now'</strong> (şu anda) devam eden eylem için <strong>Present Continuous</strong> (<em>are equipping</em>) gerektirir. Geleneksel hava soğutmanın modern işlemciler için yeterli olmaması ise genel bir teknik durum olduğu için <strong>Simple Present</strong> (<em>is not</em>) ile verilir."
+  },
+  {
+    id: 37,
+    domain: "Arkeoloji / Eski Çağ Tarihi",
+    text: "The Rosetta Stone, which French soldiers ---- in Egypt in 1799, ---- scholars to decipher ancient Egyptian hieroglyphs for the first time.",
+    glossary: "<u>decipher</u>: çözmek, deşifre etmek | <u>hieroglyph</u>: hiyeroglif",
+    options: [
+      "A) have unearthed / enabled",
+      "B) unearthed / enabled",
+      "C) had unearthed / has enabled",
+      "D) unearthed / enables",
+      "E) were unearthing / had enabled"
+    ],
+    answer: "B",
+    hint: "Hem taşın bulunması (1799) hem de bilginlerin hiyeroglifleri ilk kez çözmesi geçmişte tamamlanmış olaylardır.",
+    explanation: "1799 yılında taşın bulunması (<em>unearthed</em>) ve <strong>'for the first time'</strong> (ilk kez) hiyerogliflerin çözülmesini sağlaması (<em>enabled</em>) geçmişte tamamlanmış iki tarihsel olay olduğu için her iki boşlukta da <strong>Simple Past</strong> kullanılır."
+  },
+  {
+    id: 38,
+    domain: "Çevre Bilimi / Ormancılık",
+    text: "Illegal logging syndicates ---- vast tracts of primary rainforest in the region until satellite monitoring agencies ---- real-time alert systems.",
+    glossary: "<u>logging</u>: ağaç kesimi, tomrukçuluk | <u>tract</u>: geniş arazi parçası | <u>deploy</u>: konuşlandırmak, devreye sokmak",
+    options: [
+      "A) have cleared / deployed",
+      "B) had been clearing / deployed",
+      "C) were clearing / have deployed",
+      "D) cleared / had deployed",
+      "E) are clearing / deployed"
+    ],
+    answer: "B",
+    hint: "Uydu izleme kurumları gerçek zamanlı uyarı sistemlerini devreye sokana kadar ('until ... deployed') yasa dışı kesim sürmekteydi.",
+    explanation: "<strong>'Until'</strong> yan cümlesindeki geçmiş eylem (<em>deployed</em> - Simple Past) gerçekleşene kadar bölgede ağaç kesiminin devam etmekte olduğunu vurgulamak için ana cümlede <strong>Past Perfect Continuous</strong> (<em>had been clearing</em>) en doğru yapıdır."
+  },
+  {
+    id: 39,
+    domain: "Tıp / Kardiyoloji",
+    text: "Although regular aerobic exercise ---- blood pressure in most hypertensive patients, genetic predisposition still ---- a decisive role in cardiovascular risk.",
+    glossary: "<u>hypertensive</u>: yüksek tansiyonlu | <u>predisposition</u>: yatkınlık | <u>decisive</u>: belirleyici",
+    options: [
+      "A) lowered / played",
+      "B) has lowered / was playing",
+      "C) lowers / plays",
+      "D) was lowering / has played",
+      "E) had lowered / plays"
+    ],
+    answer: "C",
+    hint: "Tıbbi bir genel kuraldan ve genetik yatkınlığın değişmez etkisinden bahsediliyor.",
+    explanation: "Her iki cümle de tıpta her zaman geçerli olan genel bilimsel doğruları ifade ettiği için <strong>Simple Present Tense</strong> (<em>lowers / plays</em>) uyumu gerektirir."
+  },
+  {
+    id: 40,
+    domain: "Uluslararası Ticaret",
+    text: "When the maritime canal ---- due to a grounded container vessel last March, global supply chains ---- immediate delays across three continents.",
+    glossary: "<u>grounded</u>: karaya oturmuş | <u>vessel</u>: gemi | <u>disrupt</u>: aksatmak, sekteye uğratmak",
+    options: [
+      "A) blocked / had suffered",
+      "B) was blocked / suffered",
+      "C) has been blocked / suffered",
+      "D) was blocking / were suffering",
+      "E) had been blocked / suffer"
+    ],
+    answer: "B",
+    hint: "'Last March' (geçen Mart) geçmiş zamanı işaret eder; kanal gemi tarafından kapatıldığı için ilk boşluk edilgen (passive) olmalıdır.",
+    explanation: "<strong>'Last March'</strong> kesin bir geçmiş zamandır. Kanalın karaya oturan bir gemi yüzünden tıkanması edilgen yapıda <strong>Simple Past Passive</strong> (<em>was blocked</em>), hemen ardından tedarik zincirlerinin gecikmeler yaşaması ise <strong>Simple Past Active</strong> (<em>suffered</em>) gerektirir."
+  },
+  {
+    id: 41,
+    domain: "Fizik / Kuantum",
+    text: "Physicists ---- the existence of the Higgs boson theoretically for nearly fifty years before experiments at CERN finally ---- it in 2012.",
+    glossary: "<u>theoretically</u>: kuramsal olarak | <u>confirm</u>: doğrulamak, onaylamak",
+    options: [
+      "A) have proposed / confirmed",
+      "B) proposed / had confirmed",
+      "C) had proposed / confirmed",
+      "D) were proposing / have confirmed",
+      "E) propose / confirmed"
+    ],
+    answer: "C",
+    hint: "2012'deki doğrulamadan ('before ... confirmed in 2012') elli yıl öncesinden itibaren bu parçacık teorik olarak öne sürülmüştü.",
+    explanation: "<strong>'In 2012'</strong> geçmişte kesin bir tarihtir (<em>confirmed</em> - Simple Past). Bu tarihten önce elli yıl boyunca kuramsal olarak öne sürülmüş olması geçmişin geçmişini anlattığı için <strong>Past Perfect</strong> (<em>had proposed</em>) kullanılır."
+  },
+  {
+    id: 42,
+    domain: "Eğitim Bilimleri",
+    text: "Since universities ---- hybrid learning models following the global health crisis, digital literacy ---- an indispensable skill for both faculty and students.",
+    glossary: "<u>literacy</u>: okuryazarlık | <u>indispensable</u>: vazgeçilmez",
+    options: [
+      "A) adopted / has become",
+      "B) have adopted / became",
+      "C) had adopted / becomes",
+      "D) adopt / has been becoming",
+      "E) were adopting / had become"
+    ],
+    answer: "A",
+    hint: "'Since + Simple Past (adopted), Present Perfect (has become)' kuralını uygulayın.",
+    explanation: "Üniversitelerin hibrit modelleri benimsemesi geçmişteki başlangıç noktasıdır (<em>adopted</em> - Simple Past). O zamandan bugüne dijital okuryazarlığın vazgeçilmez bir beceri haline gelmesi ise <strong>Present Perfect</strong> (<em>has become</em>) ile ifade edilir."
+  },
+  {
+    id: 43,
+    domain: "Gastronomi / Gıda Bilimi",
+    text: "During fermentation, beneficial lactic acid bacteria ---- natural sugars into acid, which ---- the food and creates its characteristic tangy flavor.",
+    glossary: "<u>fermentation</u>: mayalanma | <u>beneficial</u>: faydalı | <u>preserve</u>: korumak, muhafaza etmek",
+    options: [
+      "A) converted / preserved",
+      "B) convert / preserves",
+      "C) have converted / preserved",
+      "D) are converting / preserved",
+      "E) had converted / preserves"
+    ],
+    answer: "B",
+    hint: "Mayalanma sürecinin biyokimyasal işleyişi her zaman aynı şekilde gerçekleşen bilimsel bir süreçtir.",
+    explanation: "Biyokimyasal bir süreç olan fermantasyonun genel aşamaları anlatıldığı için her iki boşlukta da <strong>Simple Present Tense</strong> (<em>convert / preserves</em>) kullanılır."
+  },
+  {
+    id: 44,
+    domain: "Sosyoloji / Medya",
+    text: "While traditional print newspapers ---- readership steadily over the past decade, independent digital newsletters ---- a loyal subscriber base.",
+    glossary: "<u>readership</u>: okur kitlesi | <u>subscriber</u>: abone | <u>cultivate</u>: geliştirmek, kazanmak",
+    options: [
+      "A) lost / cultivated",
+      "B) have been losing / have cultivated",
+      "C) had lost / cultivate",
+      "D) were losing / had cultivated",
+      "E) lose / are cultivating"
+    ],
+    answer: "B",
+    hint: "'Over the past decade' (son on yılda) sürecinde paralel ilerleyen iki zıt medya trendini karşılaştırıyoruz.",
+    explanation: "<strong>'Over the past decade'</strong> geçmişten bugüne uzanan on yıllık bir dilimi kapsar. Basılı gazetelerin okur kaybetmeye devam etmesi (<em>have been losing</em>) ve dijital bültenlerin sadık bir abone kitlesi oluşturması (<em>have cultivated</em>) günümüze ulaşan süreçler olduğu için Present Perfect ailesi uyumludur."
+  },
+  {
+    id: 45,
+    domain: "Mühendislik / İnşaat",
+    text: "The suspension bridge ---- severe wind-tunnel testing for months before construction crews ---- the first steel cables across the strait.",
+    glossary: "<u>suspension bridge</u>: asma köprü | <u>strait</u>: boğaz (su geçidi)",
+    options: [
+      "A) has undergone / anchored",
+      "B) underwent / had anchored",
+      "C) had undergone / anchored",
+      "D) was undergoing / have anchored",
+      "E) undergoes / anchored"
+    ],
+    answer: "C",
+    hint: "İnşaat ekiplerinin çelik halatları boğaza sabitlemesinden ('before ... anchored') önce köprü aylarca rüzgar tüneli testinden geçmişti.",
+    explanation: "<strong>'Before'</strong> yan cümlesindeki geçmiş eylemden (<em>anchored</em> - Simple Past) daha önce tamamlanmış olan test sürecini ifade etmek için <strong>Past Perfect</strong> (<em>had undergone</em>) gereklidir."
+  },
+  {
+    id: 46,
+    domain: "Paleontoloji",
+    text: "Until paleontologists ---- feathered dinosaur fossils in northeastern China in the 1990s, many scientists ---- that birds had evolved directly from modern reptiles.",
+    glossary: "<u>evolve</u>: evrimleşmek | <u>assume</u>: varsaymak",
+    options: [
+      "A) discovered / had assumed",
+      "B) had discovered / assumed",
+      "C) have discovered / assumed",
+      "D) discovered / have assumed",
+      "E) were discovering / assume"
+    ],
+    answer: "A",
+    hint: "1990'lardaki keşfe kadar ('Until ... in the 1990s') bilim insanları farklı bir varsayıma sahipti.",
+    explanation: "1990'larda Çin'de tüylü dinozor fosillerinin bulunması noktasal bir geçmiş eylemdir (<em>discovered</em> - Simple Past). O keşfe kadar bilim insanlarının sahip olduğu eski varsayım ise daha önceki geçmişe ait olduğu için <strong>Past Perfect</strong> (<em>had assumed</em>) alır."
+  },
+  {
+    id: 47,
+    domain: "İklim Değişikliği / Hidroloji",
+    text: "As glaciers in the Himalayas ---- at an unprecedented pace nowadays, downstream communities ---- both seasonal flooding and long-term water scarcity.",
+    glossary: "<u>unprecedented</u>: eşi görülmemiş | <u>downstream</u>: akıntı yönündeki | <u>scarcity</u>: kıtlık",
+    options: [
+      "A) melted / faced",
+      "B) had melted / face",
+      "C) are melting / face",
+      "D) melt / were facing",
+      "E) have melted / had faced"
+    ],
+    answer: "C",
+    hint: "'Nowadays' (bugünlerde) şu an sürmekte olan buzul erimesini, ana cümle ise bunun doğurduğu mevcut sonucu ifade eder.",
+    explanation: "<strong>'Nowadays'</strong> ifadesi buzulların şu an hızla erimekte olduğunu gösterdiği için ilk boşlukta <strong>Present Continuous</strong> (<em>are melting</em>) kullanılır. Bunun sonucunda bölge halkının sel ve su kıtlığıyla karşı karşıya kalması ise mevcut bir olgu olarak <strong>Simple Present</strong> (<em>face</em>) ile verilir."
+  },
+  {
+    id: 48,
+    domain: "Eczacılık / Kimya",
+    text: "Once the active compound ---- in a sterile saline solution, the technician ---- the mixture into sealed glass vials for storage.",
+    glossary: "<u>compound</u>: bileşik | <u>dissolve</u>: çözünmek | <u>vial</u>: küçük cam şişe, flakon",
+    options: [
+      "A) had dissolved / transfers",
+      "B) dissolved / transferred",
+      "C) dissolves / transferred",
+      "D) has dissolved / was transferring",
+      "E) was dissolving / has transferred"
+    ],
+    answer: "B",
+    hint: "'Once' bağlacıyla laboratuvarda geçmişte tamamlanmış ardışık iki işlem anlatılıyor.",
+    explanation: "Bileşik çözündükten hemen sonra teknisyenin karışımı şişelere aktarması geçmişte art arda gerçekleşmiş iki işlemdir; diğer tüm şıklarda zaman uyumu (Present-Past karışımı) bozulduğu için <strong>Simple Past / Simple Past</strong> (<em>dissolved / transferred</em>) tek doğru seçenektir."
+  },
+  {
+    id: 49,
+    domain: "Hukuk Tarihi",
+    text: "No sooner ---- the new data-privacy regulation ---- into effect than several multinational tech companies faced multi-million-euro fines.",
+    glossary: "<u>regulation</u>: yönetmelik, düzenleme | <u>multinational</u>: çok uluslu | <u>fine</u>: para cezası",
+    options: [
+      "A) did / come",
+      "B) has / come",
+      "C) was / coming",
+      "D) had / come",
+      "E) does / come"
+    ],
+    answer: "D",
+    hint: "'No sooner ... than' (... olur olmaz) kalıbı da tıpkı 'Hardly ... when' gibi devrik Past Perfect gerektirir.",
+    explanation: "Cümle başına gelen olumsuz karşılaştırma kalıbı <strong>'No sooner ... than'</strong>, geçmişte iki olaydan ilkini (yönetmeliğin yürürlüğe girmesi) devrik <strong>Past Perfect</strong> (<em>had / come</em>), ikincisini ise Simple Past (<em>faced</em>) ile bağlar."
+  },
+  {
+    id: 50,
+    domain: "Sosyoloji / Çalışma Ekonomisi",
+    text: "Over the past few years, remote work arrangements ---- employees greater geographic flexibility, yet they ---- the boundaries between professional and personal life.",
+    glossary: "<u>arrangement</u>: düzenleme | <u>blur</u>: bulanıklaştırmak, belirsizleştirmek | <u>boundary</u>: sınır",
+    options: [
+      "A) granted / blurred",
+      "B) had granted / blur",
+      "C) have granted / have blurred",
+      "D) were granting / blurred",
+      "E) grant / were blurring"
+    ],
+    answer: "C",
+    hint: "'Over the past few years' (son birkaç yılda) cümlenin her iki tarafındaki sonuçların da günümüze ulaştığını gösterir.",
+    explanation: "<strong>'Over the past few years'</strong> geçmişte başlayıp bugüne kadar devam eden süreci ifade eder. Uzaktan çalışmanın esneklik sağlaması ve iş-özel yaşam sınırlarını belirsizleştirmesi günümüzde de geçerli olan sonuçlar olduğu için her iki boşlukta da <strong>Present Perfect</strong> (<em>have granted / have blurred</em>) kullanılır."
+  }
+];
+
+let solved = 0;
+let correctCount = 0;
+let wrongCount = 0;
+
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+  solved = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  updateScore();
+
+  questions.forEach(q => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.setAttribute("data-answer", q.answer);
+
+    const optionsHtml = q.options.map(opt => {
+      const letter = opt.charAt(0);
+      return `<button class="opt-btn" onclick="checkAnswer(this, '${letter}')">${opt}</button>`;
+    }).join("");
+
+    const hintHtml = q.hint ? `<div class="hint-box">💡 İpucu: ${q.hint}</div>` : "";
+
+    card.innerHTML = `
+      <div class="q-meta">
+        <span class="q-num">Soru ${q.id}</span>
+        <span class="q-domain">${q.domain}</span>
+      </div>
+      <div class="q-text">${q.text}</div>
+      <div class="glossary"><strong>Glossary:</strong> ${q.glossary}</div>
+      <div class="options">${optionsHtml}</div>
+      <div class="explanation">
+        ${hintHtml}
+        <div class="exp-body"><strong>Doğru Cevap: ${q.answer}</strong><br>${q.explanation}</div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkAnswer(btn, selected) {
+  const card = btn.closest(".q-card");
+  if (card.classList.contains("answered")) return;
+  card.classList.add("answered");
+
+  const correct = card.getAttribute("data-answer");
+  const buttons = card.querySelectorAll(".opt-btn");
+  const exp = card.querySelector(".explanation");
+
+  buttons.forEach(b => {
+    b.disabled = true;
+    if (b.textContent.trim().startsWith(correct + ")")) {
+      b.classList.add("correct");
+    }
+  });
+
+  solved++;
+  if (selected === correct) {
+    correctCount++;
+  } else {
+    btn.classList.add("wrong");
+    wrongCount++;
+  }
+
+  updateScore();
+  exp.style.display = "block";
+}
+
+function updateScore() {
+  document.getElementById("solved-count").textContent = solved;
+  document.getElementById("correct-count").textContent = correctCount;
+  document.getElementById("wrong-count").textContent = wrongCount;
+}
+
+function resetQuiz() {
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
